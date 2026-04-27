@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://bqgdxuybqxht6"]
+
+[ext_resource type="Texture2D" uid="uid://cn34of5dglr13" path="res://assests/images/ship_yellow_stroked.png" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://om4tpvf1o77p" path="res://entities/Player/player.gd" id="1_s65uf"]
+
+[node name="Player" type="Node2D"]
+script = ExtResource("1_s65uf")
+
+[node name="ShipYellowStroked" type="Sprite2D" parent="."]
+position = Vector2(-2.3841858e-07, -2.3841858e-07)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_4flbx")

@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=3 uid="uid://dobdc2cypayx6"]
+
+[ext_resource type="Texture2D" uid="uid://rv5sp7y2q056" path="res://assests/images/background-black.png" id="1_70yv6"]
+[ext_resource type="PackedScene" uid="uid://bqgdxuybqxht6" path="res://entities/Player/player.tscn" id="2_smx3j"]
+[ext_resource type="Texture2D" uid="uid://bn64ylmn50ji1" path="res://assests/images/horizontal_bar_blue.png" id="3_o2178"]
+[ext_resource type="PackedScene" uid="uid://dgqj21cyg0cqc" path="res://entities/enemy_sponer/enemy_sponer.tscn" id="4_vk86k"]
+[ext_resource type="Script" uid="uid://dbex5if7x6dg2" path="res://entities/enemy_sponer/enemy_sponer.gd" id="5_shwjl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_smx3j"]
+size = Vector2(398, 13)
+
+[node name="GameManager" type="Node2D"]
+position = Vector2(6, 4)
+
+[node name="BackgroundBlack" type="Sprite2D" parent="."]
+position = Vector2(189, 294.00003)
+scale = Vector2(1.3625, 1.503)
+texture = ExtResource("1_70yv6")
+
+[node name="Player" parent="." instance=ExtResource("2_smx3j")]
+position = Vector2(194, 551)
+
+[node name="Boundary" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundary"]
+position = Vector2(194, 479.5)
+shape = SubResource("RectangleShape2D_smx3j")
+
+[node name="HorizontalBarBlue" type="Sprite2D" parent="Boundary"]
+position = Vector2(196.00002, 479)
+scale = Vector2(3.069231, 1.400001)
+texture = ExtResource("3_o2178")
+
+[node name="Bullets" type="Node" parent="."]
+
+[node name="Enemies" type="Node" parent="."]
+
+[node name="EnemySponer" parent="." instance=ExtResource("4_vk86k")]
+script = ExtResource("5_shwjl")
